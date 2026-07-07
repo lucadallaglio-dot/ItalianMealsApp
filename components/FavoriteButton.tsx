@@ -13,6 +13,9 @@ export default function FavoriteButton({ idMeal, size = 36 }: { idMeal: string; 
       style={[styles.heartBtn, { width: size, height: size, borderRadius: size / 2 }]}
       onPress={() => toggleFavorite(idMeal)}
       hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+      accessibilityRole="button"
+      accessibilityLabel={active ? 'Rimuovi dai preferiti' : 'Aggiungi ai preferiti'}
+      accessibilityState={{ selected: active }}
     >
       <Text style={[styles.heartIcon, { fontSize: size * 0.5 }]}>{active ? '♥' : '♡'}</Text>
     </TouchableOpacity>

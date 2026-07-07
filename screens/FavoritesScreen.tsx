@@ -6,9 +6,11 @@ import { fetchItalianMeals } from '../services/mealsApi';
 import { useFavorites } from '../context/FavoritesContext';
 import { MealSummary } from '../types/meal';
 import { MealCard } from './MealsListScreen';
+import { useTheme } from '../context/ThemeContext';
 
 export default function FavoritesScreen({ navigation }: any) {
   const { favoriteIds, isLoading: favLoading } = useFavorites();
+  const { themeColors } = useTheme();
   const [allMeals, setAllMeals] = useState<MealSummary[]>([]);
   const [loadingMeals, setLoadingMeals] = useState(true);
 
@@ -27,7 +29,7 @@ export default function FavoritesScreen({ navigation }: any) {
 
   if (favLoading || loadingMeals) {
     return (
-      <View style={styles.center}>
+      <View style={[styles.center, { backgroundColor: themeColors.background }]}> 
         <ActivityIndicator size="large" color="#e63946" />
       </View>
     );
@@ -37,8 +39,8 @@ export default function FavoritesScreen({ navigation }: any) {
 
   if (favoriteMeals.length === 0) {
     return (
-      <View style={styles.center}>
-        <Text style={styles.emptyText}>
+      <View style={[styles.center, { backgroundColor: themeColors.background }]}> 
+        <Text style={[styles.emptyText, { color: themeColors.text }]}> 
           Nessun preferito ancora. Tocca ♡ su un piatto dalla lista.
         </Text>
       </View>
@@ -46,7 +48,8 @@ export default function FavoritesScreen({ navigation }: any) {
   }
 
   return (
-    <FlatList
+    <View style={[styles.container, { backgroundColor: themeColors.background }]}> 
+      <FlatList
       data={favoriteMeals}
       keyExtractor={(item) => item.idMeal}
       renderItem={({ item }) => (
@@ -57,10 +60,12 @@ export default function FavoritesScreen({ navigation }: any) {
       )}
       contentContainerStyle={{ padding: 12 }}
     />
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
+  container: { flex: 1 },
   center: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24 },
   emptyText: { fontSize: 16, color: '#555', textAlign: 'center', lineHeight: 22 },
 });

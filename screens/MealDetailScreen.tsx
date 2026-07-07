@@ -8,9 +8,11 @@ import {
 import { fetchMealById } from '../services/mealsApi';
 import { MealDetailState } from '../types/meal';
 import FavoriteButton from '../components/FavoriteButton';
+import { useTheme } from '../context/ThemeContext';
 
 export default function MealDetailScreen({ route }: any) {
   const { idMeal } = route.params;
+  const { themeColors } = useTheme();
 
   const [state, setState] = useState<MealDetailState>({
     status: 'loading',
@@ -38,7 +40,7 @@ export default function MealDetailScreen({ route }: any) {
 
   if (state.status === 'loading') {
     return (
-      <View style={styles.center}>
+      <View style={[styles.center, { backgroundColor: themeColors.background }]}> 
         <ActivityIndicator size="large" color="#e63946" />
       </View>
     );
@@ -46,9 +48,14 @@ export default function MealDetailScreen({ route }: any) {
 
   if (state.status === 'error') {
     return (
-      <View style={styles.center}>
-        <Text style={styles.errorText}>⚠️ {state.message}</Text>
-        <TouchableOpacity style={styles.retryBtn} onPress={loadDetail}>
+      <View style={[styles.center, { backgroundColor: themeColors.background }]}> 
+        <Text style={styles.errorText} accessibilityRole="alert">⚠️ {state.message}</Text>
+        <TouchableOpacity
+          style={styles.retryBtn}
+          onPress={loadDetail}
+          accessibilityRole="button"
+          accessibilityLabel="Riprova a caricare il dettaglio del piatto"
+        >
           <Text style={styles.retryText}>Riprova</Text>
         </TouchableOpacity>
       </View>
@@ -57,19 +64,23 @@ export default function MealDetailScreen({ route }: any) {
 
   const { meal } = state;
   return (
-    <ScrollView contentContainerStyle={styles.container}>
-      <Image source={{ uri: meal!.strMealThumb }} style={styles.image} />
+    <ScrollView contentContainerStyle={[styles.container, { backgroundColor: themeColors.background }]}> 
+      <Image
+        source={{ uri: meal!.strMealThumb }}
+        style={styles.image}
+        accessibilityLabel={`Foto del piatto ${meal!.strMeal}`}
+      />
       <View style={styles.titleRow}>
-        <Text style={styles.title}>{meal!.strMeal}</Text>
+        <Text style={[styles.title, { color: themeColors.text }]} accessibilityRole="header">{meal!.strMeal}</Text>
         <FavoriteButton idMeal={idMeal} size={40} />
       </View>
-      <Text style={styles.sectionTitle}>Ingredienti principali</Text>
+      <Text style={[styles.sectionTitle, { color: themeColors.text }]} accessibilityRole="header">Ingredienti principali</Text>
       {[meal!.strIngredient1, meal!.strIngredient2, meal!.strIngredient3]
         .filter(Boolean)
-        .map((ing, i) => <Text key={i} style={styles.ingredient}>• {ing}</Text>)
+        .map((ing, i) => <Text key={i} style={[styles.ingredient, { color: themeColors.text }]}>• {ing}</Text>)
       }
-      <Text style={styles.sectionTitle}>Istruzioni</Text>
-      <Text style={styles.instructions}>{meal!.strInstructions}</Text>
+      <Text style={[styles.sectionTitle, { color: themeColors.text }]} accessibilityRole="header">Istruzioni</Text>
+      <Text style={[styles.instructions, { color: themeColors.text }]}>{meal!.strInstructions}</Text>
     </ScrollView>
   );
 }
@@ -88,7 +99,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   title: { flex: 1, fontSize: 22, fontWeight: 'bold', paddingRight: 12 },
-  sectionTitle: { fontSize: 16, fontWeight: '700', marginTop: 16, marginBottom: 6, color: '#e63946' },
+  sectionTitle: { fontSize: 16, fontWeight: '700', marginTop: 16, marginBottom: 6 },
   ingredient: { fontSize: 14, marginBottom: 4 },
-  instructions: { fontSize: 14, lineHeight: 22, color: '#333' },
+  instructions: { fontSize: 14, lineHeight: 22 },
 });
