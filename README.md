@@ -15,13 +15,17 @@ Prerequisiti:
 - **Expo Go** installato su device fisico (iOS/Android) oppure un emulatore/simulatore configurato
 
 Passi:
+ ```bash
+git clone https://github.com/lucadallaglio-dot/italianmealsapp.git
+ 
+ ```
+ ```bash
+npm install 
+ ```
+ ```bash
+npx expo start/ npx expo start --web 
+ ```
 
-\`\`\`bash
-git clone <url-repo>
-cd italian-meals-app
-npm install
-npx expo start
-\`\`\`
 
 Una volta avviato Metro:
 - premi `a` per aprire su un emulatore Android
