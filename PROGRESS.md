@@ -8,15 +8,15 @@
 
 | Schermata      | Stato   | Screenshot                                          |
 | -------------- | ------- | --------------------------------------------------- |
-| Login          |  ✅ | ![Login](./docs/screenshots/01-login.png)           |
-| Header profilo |  ✅  | ![Profilo](./docs/screenshots/02-profile.png)       |
-| Lista piatti   |  ✅      | ![Lista](./docs/screenshots/03-list.png)            |
-| Ricerca        |  ✅       | ![Ricerca](./docs/screenshots/04-search.png)        |
-| Dettaglio      |  ✅       | ![Dettaglio](./docs/screenshots/05-detail.png)      |
-| Preferiti      |  ✅       | ![Preferiti](./docs/screenshots/06-favorites.png)   |
-| Impostazioni   |  ✅       | ![Impostazioni](./docs/screenshots/07-settings.png) |
-| Errore + Retry |  ✅       | ![Errore](./docs/screenshots/08-error.png)          |
-| Deep link      |  ✅       | ![Deep link](./docs/screenshots/09-deeplink.png)    |
+| Login          |  ✅ | ![Login](./DOCS/screenshots/01-login.png)           |
+| Header profilo |  ✅  | ![Profilo](./DOCS/screenshots/02-profile.png)       |
+| Lista piatti   |  ✅      | ![Lista](./DOCS/screenshots/03-list.png)            |
+| Ricerca        |  ✅       | ![Ricerca](./DOCS/screenshots/04-search.png)        |
+| Dettaglio      |  ✅       | ![Dettaglio](./DOCS/screenshots/05-detail.png)      |
+| Preferiti      |  ✅       | ![Preferiti](./DOCS/screenshots/06-favorites.png)   |
+| Impostazioni   |  ✅       | ![Impostazioni](./DOCS/screenshots/07-settings.png) |
+| Errore + Retry |  ✅       | ![Errore](./DOCS/screenshots/08-error.png)          |
+| Deep link      |  ✅       | ![Deep link](./DOCS/screenshots/09-deeplink.png)    |
 
 ## Google Doc (lab 13–22)
 
